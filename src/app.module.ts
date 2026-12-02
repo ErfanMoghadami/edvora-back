@@ -10,6 +10,7 @@ import { Payment } from './modules/payments/entities/payment.entity';
 import { Term } from './modules/terms/entities/term.entity';
 import { ClassEntity } from './modules/classes/entities/class.entity';
 import { Grade } from './modules/grades/entities/grade.entity';
+import { SurveyResponse } from './modules/survey/entities/survey-response.entity';
 
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
@@ -21,6 +22,7 @@ import { AdminModule } from './modules/admin/admin.module';
 import { TermsModule } from './modules/terms/terms.module';
 import { ClassesModule } from './modules/classes/classes.module';
 import { GradesModule } from './modules/grades/grades.module';
+import { SurveyModule } from './modules/survey/survey.module';
 
 @Module({
   imports: [
@@ -40,7 +42,7 @@ import { GradesModule } from './modules/grades/grades.module';
         password: config.get<string>('database.password'),
         database: config.get<string>('database.database'),
         ssl: config.get<string>('DB_SSL') === 'true',
-        entities: [User, Student, Session, Payment, Term, ClassEntity, Grade],
+        entities: [User, Student, Session, Payment, Term, ClassEntity, Grade, SurveyResponse],
         synchronize: config.get<string>('DB_SYNC') === 'true',
         logging: false,
       }),
@@ -56,6 +58,7 @@ import { GradesModule } from './modules/grades/grades.module';
     TermsModule,
     ClassesModule,
     GradesModule,
+    SurveyModule,
   ],
 })
 export class AppModule {}
